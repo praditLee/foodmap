@@ -18,6 +18,12 @@ export default function InteractiveMap({ allLocations, allNetworks }) {
 // 👇 2. ตัวเนื้อหา (ตัวลูก) ทำหน้าที่คุมแผนที่และรายชื่อฝั่งขวา 👇
 function MapContent({ allLocations, allNetworks }) {
   const [selectedPlace, setSelectedPlace] = useState(null);
+  const [isAddressExpanded, setIsAddressExpanded] = useState(false);
+
+// รีเซ็ตให้พับเก็บเป็น 2 บรรทัดเสมอ เมื่อกดเปลี่ยนหมุดใหม่
+useEffect(() => {
+  setIsAddressExpanded(false);
+}, [selectedPlace]);
   const [modalLocation, setModalLocation] = useState(null);
   // 🔥 State สำหรับระบบ Filter
   const [searchQuery, setSearchQuery] = useState('');
@@ -166,7 +172,6 @@ function MapContent({ allLocations, allNetworks }) {
     }
   }, [allLocations, map]); // ให้ทำงานเมื่อข้อมูลสถานที่พร้อม หรือ แผนที่โหลดเสร็จ
 
-  // 🎯 ฟังก์ชันสำหรับกดแล้วให้แผนที่วิ่งไปหาพิกัดสถานที่
   // 🎯 ฟังก์ชันสำหรับกดแล้วให้แผนที่วิ่งไปหาพิกัดสถานที่
   const handlePlaceSelect = (loc) => {
     // 👇 ดึงพิกัด
@@ -356,10 +361,15 @@ function MapContent({ allLocations, allNetworks }) {
                     {selectedPlace.contacts?.map((contact, idx) => {
                       if (contact.type === 'address') {
                         return (
-                          <p key={idx} className="text-sm text-gray-600 flex items-start gap-2">
+                          <p 
+                            key={idx} 
+                            onClick={() => setIsAddressExpanded(!isAddressExpanded)}
+                            title="คลิกเพื่อดูที่อยู่ทั้งหมด"
+                            className="text-xs sm:text-sm text-gray-600 flex items-start gap-2 cursor-pointer hover:text-gray-900 transition-colors"
+                          >
                             <span className="shrink-0 text-base">🏠</span> 
-                            <span className="min-w-0 break-words whitespace-normal">
-                              {contact.value} จ.{getProvinceThai(selectedPlace.province)}
+                            <span className={`min-w-0 break-words whitespace-normal ${isAddressExpanded ? '' : 'line-clamp-2'}`}>
+                              {contact.value}
                             </span>
                           </p>
                         );
@@ -370,7 +380,7 @@ function MapContent({ allLocations, allNetworks }) {
                     {selectedPlace.contacts?.map((contact, idx) => {
                       if (contact.type === 'phone') {
                         return (
-                          <p key={idx} className="text-sm text-gray-600 flex items-start gap-2">
+                          <p key={idx} className="text-xs sm:text-sm text-gray-600 flex items-start gap-2">
                             <span className="shrink-0 text-base">📞</span> 
                             <span>{contact.value}</span>
                           </p>
@@ -381,7 +391,7 @@ function MapContent({ allLocations, allNetworks }) {
 
                     <button 
                       onClick={() => setModalLocation(selectedPlace)} 
-                      className="mt-2 bg-[#1e293b] text-white text-[15px] py-2.5 rounded-lg font-medium hover:bg-gray-900 w-full transition-colors shadow-sm cursor-pointer"
+                      className="mt-2 bg-[#1e293b] text-white text-xs sm:text-sm py-2.5 rounded-lg font-medium hover:bg-gray-900 w-full transition-colors shadow-sm cursor-pointer"
                     >
                       ดูรายละเอียด
                     </button>
