@@ -82,7 +82,8 @@
 
 /* 2. ลบ Padding ด้านในและซ่อน Scrollbar */
 .gm-style-iw-d {
-  overflow: hidden !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
   padding: 0 !important;
 }
 

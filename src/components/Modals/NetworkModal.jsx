@@ -67,7 +67,7 @@ const DocumentSection = ({ title, icon, items, themeColor }) => {
 
   return (
     <div className="mt-12 pt-10 border-t border-gray-200">
-      <h3 className={`text-2xl font-bold mb-5 flex items-center gap-2 ${theme.title}`}>
+      <h3 className={`text-xl font-bold mb-5 flex items-center gap-2 ${theme.title}`}>
         {icon}
         {title}
       </h3>
@@ -78,10 +78,10 @@ const DocumentSection = ({ title, icon, items, themeColor }) => {
 
           return (
             // 🌟 ตัด sm:flex-row ออก เพื่อให้การ์ดแสดงผลแบบแนวตั้งและยืดเต็มความกว้าง
-            <div key={idx} className={`bg-white rounded-2xl border ${theme.border} shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md ${theme.hover} flex flex-col`}>
+            <div key={idx} className={`bg-white rounded-lg sm:rounded-2xl border ${theme.border} shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md ${theme.hover} flex flex-col`}>
               
-              <div className="p-5 sm:p-6 flex flex-col">
-                <h4 className="text-xl font-extrabold text-gray-900 mb-4 leading-tight">{doc.title}</h4>
+              <div className="p-3 sm:p-4 flex flex-col">
+                <h4 className="text-sm sm:text-lg font-normal sm:font-bold text-gray-900 mb-4 leading-tight">{doc.title}</h4>
                 
                 {/* กลุ่มปุ่ม และลิงก์ */}
                 <div className="flex flex-wrap items-center gap-3 mb-2">
@@ -93,14 +93,14 @@ const DocumentSection = ({ title, icon, items, themeColor }) => {
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 hover:border-blue-400 bg-gray-50 hover:bg-blue-50 text-gray-700 hover:text-blue-700 transition-colors group"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-red-500 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
-                      <span className="text-sm font-semibold">ดาวน์โหลด PDF</span>
+                      <span className="text-xs sm:text-sm">ดาวน์โหลด PDF</span>
                     </a>
                   )}
 
                   {doc.content && (
                     <button 
                       onClick={() => setExpandedIndex(isExpanded ? null : idx)}
-                      className={`inline-flex items-center gap-1.5 text-sm font-bold px-4 py-2 rounded-lg transition-colors ${theme.btn}`}
+                      className={`inline-flex items-center gap-1.5 text-sm px-4 py-2 rounded-lg transition-colors ${theme.btn}`}
                     >
                       {isExpanded ? (
                         <>ปิดรายละเอียด <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 15l7-7 7 7" /></svg></>

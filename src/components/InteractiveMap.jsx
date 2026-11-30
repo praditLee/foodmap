@@ -310,7 +310,7 @@ function MapContent({ allLocations, allNetworks }) {
               headerDisabled={true} 
             >
               {/* เปลี่ยนเป็นกล่องที่ไม่มีกรอบ และให้ซ่อนสิ่งที่ล้นออกไป (overflow-hidden) */}
-              <div className="w-[260px] flex flex-col relative bg-white rounded-xl overflow-hidden">
+              <div className="w-[230px] sm:w-[280px] max-w-full flex flex-col relative bg-white rounded-xl overflow-hidden">
                 
                 {/* 👇 2. สร้างปุ่ม X ของเราเอง ลอยทับอยู่บนมุมขวาของรูปภาพ */}
                 <button 
@@ -327,12 +327,12 @@ function MapContent({ allLocations, allNetworks }) {
                   <img 
                     src={selectedPlace.images[0]} 
                     alt={selectedPlace.name} 
-                    className="w-full h-40 object-cover shrink-0 m-0 block" 
+                    className="h-32 sm:h-44 w-full object-cover shrink-0 m-0 block" 
                   />
                 )}
 
                 {/* 📝 โซนเนื้อหา */}
-                <div className="p-4 flex flex-col gap-2">
+                <div className="p-3 sm:p-4 flex flex-col gap-2 ">
                   <h3 className="font-bold text-[15px] text-[#1e293b] mb-1 leading-snug">
                     {selectedPlace.name}
                   </h3>
