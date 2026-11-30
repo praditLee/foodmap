@@ -299,81 +299,97 @@ function MapContent({ allLocations, allNetworks }) {
             return null;
           })}
 
-          {selectedPlace && (
-            <InfoWindow
-              position={{ 
-                lat: parseFloat(selectedPlace.lat || selectedPlace?.coordinates?.lat), 
-                lng: parseFloat(selectedPlace.lng || selectedPlace?.coordinates?.lng) 
-              }}
-              pixelOffset={[0, -40]} 
-              // 👇 1. ท่าไม้ตาย: สั่งปิด Header และปุ่ม X ของ Google ทิ้งไปเลย!
-              headerDisabled={true} 
-            >
-              {/* เปลี่ยนเป็นกล่องที่ไม่มีกรอบ และให้ซ่อนสิ่งที่ล้นออกไป (overflow-hidden) */}
-              <div className="w-[230px] sm:w-[280px] max-w-full flex flex-col relative bg-white rounded-xl overflow-hidden">
-                
-                {/* 👇 2. สร้างปุ่ม X ของเราเอง ลอยทับอยู่บนมุมขวาของรูปภาพ */}
-                <button 
-                  onClick={() => setSelectedPlace(null)}
-                  className="absolute top-2 right-2 z-50 bg-white/90 text-gray-800 p-1.5 rounded-full hover:bg-red-50 hover:text-red-600 shadow-md transition flex items-center justify-center cursor-pointer"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6L18 18" />
-                  </svg>
-                </button>
+          {selectedPlace && (() => {
+            // 1. ดึง URL รูปภาพอย่างปลอดภัย (รองรับทั้งแบบ String และ Object)
+            const firstImg = selectedPlace.images?.[0];
+            const imgSrc = typeof firstImg === 'string' 
+              ? firstImg 
+              : firstImg?.image || firstImg?.src || null;
 
-                {/* 🖼️ โซนรูปภาพ (ตอนนี้จะดันขึ้นไปชนขอบบน 100% แล้ว) */}
-                {selectedPlace.images?.[0] && (
-                  <img 
-                    src={selectedPlace.images[0]} 
-                    alt={selectedPlace.name} 
-                    className="h-32 sm:h-44 w-full object-cover shrink-0 m-0 block" 
-                  />
-                )}
-
-                {/* 📝 โซนเนื้อหา */}
-                <div className="p-3 sm:p-4 flex flex-col gap-2 ">
-                  <h3 className="font-bold text-[15px] text-[#1e293b] mb-1 leading-snug">
-                    {selectedPlace.name}
-                  </h3>
+            return (
+              <InfoWindow
+                // 2. ใส่ key เพื่อให้ React สร้างกล่องใหม่ทุกครั้งที่เปลี่ยนหมุด
+                key={selectedPlace.id || selectedPlace.slug}
+                position={{ 
+                  lat: parseFloat(selectedPlace.lat || selectedPlace?.coordinates?.lat), 
+                  lng: parseFloat(selectedPlace.lng || selectedPlace?.coordinates?.lng) 
+                }}
+                pixelOffset={[0, -40]} 
+                headerDisabled={true} 
+              >
+                <div className="w-[230px] sm:w-[280px] max-w-full flex flex-col relative bg-white rounded-xl overflow-hidden">
                   
-                  {/* ที่อยู่ และ จังหวัด (ปรับเป็น items-start ตามที่คุณเขียนมา ถูกต้องแล้วครับ) */}
-                  {selectedPlace.contacts?.map((contact, idx) => {
-                    if (contact.type === 'address') {
-                      return (
-                        <p key={idx} className="text-sm text-gray-600 flex items-start gap-2">
-                          <span className="shrink-0 text-base">🏠</span> 
-                          <span>{contact.value} จ.{getProvinceThai(selectedPlace.province)}</span>
-                        </p>
-                      );
-                    }
-                    return null;
-                  })}
-
-                  {/* เบอร์โทรศัพท์ */}
-                  {selectedPlace.contacts?.map((contact, idx) => {
-                    if (contact.type === 'phone') {
-                      return (
-                        <p key={idx} className="text-sm text-gray-600 flex items-start gap-2">
-                          <span className="shrink-0 text-base">📞</span> 
-                          <span>{contact.value}</span>
-                        </p>
-                      );
-                    }
-                    return null;
-                  })}
-
-                  {/* ปุ่มดูรายละเอียด */}
+                  {/* ปุ่มปิด X */}
                   <button 
-                    onClick={() => setModalLocation(selectedPlace)} 
-                    className="mt-3 bg-[#1e293b] text-white text-[15px] py-2.5 rounded-lg font-medium hover:bg-gray-900 w-full transition-colors shadow-sm cursor-pointer"
+                    onClick={() => setSelectedPlace(null)}
+                    className="absolute top-2 right-2 z-50 bg-white/90 text-gray-800 p-1.5 rounded-full hover:bg-red-50 hover:text-red-600 shadow-md transition flex items-center justify-center cursor-pointer"
                   >
-                    ดูรายละเอียด
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6L18 18" />
+                    </svg>
                   </button>
+
+                  {/* 3. จองพื้นที่ความสูงไว้ก่อนด้วย div สีเทา เพื่อไม่ให้กรอบยุบตอนรูปกำลังโหลด */}
+                  {imgSrc && (
+                    <div className="h-32 sm:h-44 w-full bg-gray-100 shrink-0 overflow-hidden">
+                      <img 
+                        key={imgSrc}
+                        src={imgSrc} 
+                        alt={selectedPlace.name} 
+                        loading="eager"
+                        decoding="async"
+                        className="h-full w-full object-cover m-0 block" 
+                        onError={(e) => {
+                          // ถ้ารูปลิงก์เสีย ให้ซ่อนกล่องรูปไปเลย ไม่ให้ขึ้นไอคอนรูปแตก
+                          e.currentTarget.parentElement.style.display = 'none';
+                        }}
+                      />
+                    </div>
+                  )}
+
+                  {/* โซนเนื้อหา */}
+                  <div className="p-3 sm:p-4 flex flex-col gap-2">
+                    <h3 className="font-bold text-[15px] text-[#1e293b] mb-1 leading-snug break-words">
+                      {selectedPlace.name}
+                    </h3>
+                    
+                    {selectedPlace.contacts?.map((contact, idx) => {
+                      if (contact.type === 'address') {
+                        return (
+                          <p key={idx} className="text-sm text-gray-600 flex items-start gap-2">
+                            <span className="shrink-0 text-base">🏠</span> 
+                            <span className="min-w-0 break-words whitespace-normal">
+                              {contact.value} จ.{getProvinceThai(selectedPlace.province)}
+                            </span>
+                          </p>
+                        );
+                      }
+                      return null;
+                    })}
+
+                    {selectedPlace.contacts?.map((contact, idx) => {
+                      if (contact.type === 'phone') {
+                        return (
+                          <p key={idx} className="text-sm text-gray-600 flex items-start gap-2">
+                            <span className="shrink-0 text-base">📞</span> 
+                            <span>{contact.value}</span>
+                          </p>
+                        );
+                      }
+                      return null;
+                    })}
+
+                    <button 
+                      onClick={() => setModalLocation(selectedPlace)} 
+                      className="mt-2 bg-[#1e293b] text-white text-[15px] py-2.5 rounded-lg font-medium hover:bg-gray-900 w-full transition-colors shadow-sm cursor-pointer"
+                    >
+                      ดูรายละเอียด
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </InfoWindow>
-          )}
+              </InfoWindow>
+            );
+          })()}
         </Map>
       </div>
 
