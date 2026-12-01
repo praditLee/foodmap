@@ -1,7 +1,7 @@
 ---
 name: จังหวัดสุพรรณบุรี
 province: suphanburi
-imageUrl: /images/networks/bang-nang-bovh/imageUrl.webp
+imageUrl: /images/uploads/7332c895-c703-4fc2-bf3e-c655e790e475.jpg
 knowledges:
   - title: ความรอบรู้ด้านอาหารและการบริโภคอาหารเพื่อสุขภาวะในชุมชน  (โภชนาการสมดุล
       2:1:1 และการบันทึกอาหารลดโรค NCDs)
