@@ -14,7 +14,7 @@ contacts:
     label: ""
     value: https://www.facebook.com/littlebirdhome.life/
 images:
-  - https://drive.google.com/file/d/1FAQUPC299RKQy2ExXj-SieaxkWQnNmKI/view?usp=drive_link
+  - /images/uploads/noknoigreenmarket.webp
 ---
 **พื้นที่สีเขียวเพื่อสุขภาพและชุมชน:** สร้างขึ้นภายใต้แนวคิด *"อาหารที่ดี สุขภาพที่ดี และชุมชนที่ดี เริ่มต้นได้จากตลาดเล็ก ๆ"* โดยต่อยอดจากบรรยากาศสวนธรรมชาติและสตูดิโอโยคะขนาดเล็กที่เปิดดำเนินการมากว่า 12 ปี
 
