@@ -1,7 +1,7 @@
 ---
 name: จังหวัดชัยนาท
 province: chainat
-imageUrl: /images/networks/sarakburi/imageUrl.webp
+imageUrl: /images/uploads/36739831_1835807096535453_3935281364261142528_n.jpg
 knowledges:
   - title: '"ความรอบรู้ด้านอาหารและการบริโภคอาหารเพื่อสุขภาวะในชุมชน ( โภชนาการสมดุล
       2:1:1 และการบันทึกอาหารลดโรค NCDs)"'
