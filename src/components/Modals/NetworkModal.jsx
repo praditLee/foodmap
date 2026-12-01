@@ -547,10 +547,10 @@ export default function NetworkModal({ networkData, provinceName, allLocations, 
 
             {/* 🔬 ส่วนของงานวิจัย (ใช้ธีมสีชมพูอมม่วง) */}
             <DocumentSection 
-              title="งานวิจัย" 
+              title="งานวิจัยและผลสำรวจ" 
               themeColor="indigo"
               items={networkData.researches} 
-              icon={<svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>}
+              icon={<svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7 lucide lucide-library-big preview-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" strokeWidth={2.5}><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg>}
             />
 
             {/* 📚 ส่วนขององค์ความรู้ (ใช้ธีมสีคราม) */}
