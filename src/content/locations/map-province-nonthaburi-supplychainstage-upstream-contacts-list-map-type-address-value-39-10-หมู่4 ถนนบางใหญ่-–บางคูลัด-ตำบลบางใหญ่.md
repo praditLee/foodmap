@@ -4,7 +4,7 @@ coordinates:
   lat: "13.840701007714651"
   lng: "100.35634833238701"
 province: nonthaburi
-supplyChainStage: upstream
+supplyChainStage: partner
 contacts:
   - type: address
     value: "39/10 หมู่4 ถนนบางใหญ่ –บางคูลัด ตำบลบางใหญ่  อำเภอบางใหญ่
