@@ -257,43 +257,43 @@ productList:
     productType: processed_food
     yieldAmount: 200 กล่อง
     calendar:
-      jan: planting
-      feb: planting
-      oct: planting
-      nov: planting
-      dec: planting
+      jan: pre-order
+      feb: pre-order
+      oct: pre-order
+      nov: pre-order
+      dec: pre-order
   - name: มะระ สามรส
     yieldAmount: 50 กก.
     productType: processed_food
     calendar:
-      oct: planting
-      jul: planting
-      dec: planting
-      jun: planting
-      apr: planting
-      feb: planting
-      may: planting
-      aug: planting
-      nov: planting
-      jan: planting
-      sep: planting
-      mar: planting
+      oct: pre-order
+      jul: pre-order
+      dec: pre-order
+      jun: pre-order
+      apr: pre-order
+      feb: pre-order
+      may: pre-order
+      aug: pre-order
+      nov: pre-order
+      jan: pre-order
+      sep: pre-order
+      mar: pre-order
   - name: มะเขือดอง
     productType: processed_food
     yieldAmount: 10 กก.
     calendar:
-      oct: planting
-      jul: planting
-      dec: planting
-      jun: planting
-      apr: planting
-      feb: planting
-      may: planting
-      aug: planting
-      nov: planting
-      jan: planting
-      sep: planting
-      mar: planting
+      oct: pre-order
+      jul: pre-order
+      dec: pre-order
+      jun: pre-order
+      apr: pre-order
+      feb: pre-order
+      may: pre-order
+      aug: pre-order
+      nov: pre-order
+      jan: pre-order
+      sep: pre-order
+      mar: pre-order
 contacts:
   - type: address
     value: เลขที่ 40/1 หมู่ที่ 10 ตำบลแพรกศรีราชา อำเภอสรรคบุรี ชัยนาท 17140
