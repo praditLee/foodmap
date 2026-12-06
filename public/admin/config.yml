@@ -129,14 +129,20 @@ collections:
     label: "สถานที่ / กลุ่ม (Locations)"
     folder: "src/content/locations"
     create: true
-    slug: "{{slug}}"
+    identifier_field: "name"
+    slug: "{{fields.slug}}"
     fields:
       - {
-          label: "Slug (URL)",
+          label: "ชื่อไฟล์ / URL (ภาษาอังกฤษพิมพ์เล็กเท่านั้น)",
           name: "slug",
           widget: "string",
-          hint: "ห้ามเว้นวรรค ใช้ภาษาอังกฤษเท่านั้น เช่น suan-pak-organic",
-          required: false,
+          required: true,
+          pattern:
+            [
+              "^[a-z0-9-]+$",
+              "กรุณากรอกเฉพาะภาษาอังกฤษตัวพิมพ์เล็ก (a-z), ตัวเลข (0-9) และขีดกลาง (-) ห้ามเว้นวรรค",
+            ],
+          hint: "ตัวอย่าง: bang-len-market (ใช้ตั้งชื่อไฟล์ตอนสร้างใหม่เท่านั้น การแก้ไขภายหลังจะไม่เปลี่ยนชื่อไฟล์)",
         }
       - {
           label: "ชื่อกลุ่ม / สถานที่",

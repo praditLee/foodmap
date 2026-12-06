@@ -1,8 +1,9 @@
 ---
-name: 'สำนักงานเกษตรจังหวัดนครปฐม '
+slug: ao-nakhon-pathom
+name: "สำนักงานเกษตรจังหวัดนครปฐม "
 coordinates:
-  lat: '13.8139303908632'
-  lng: '100.04170371694'
+  lat: "13.8139303908632"
+  lng: "100.04170371694"
 province: nakhonpathom
 supplyChainStage: partner
 productList: []

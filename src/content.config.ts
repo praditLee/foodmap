@@ -2,7 +2,7 @@ import { defineCollection, z } from 'astro:content'; // 👈 เพิ่ม z �
 import { glob } from 'astro/loaders';
 
 // 1. กำหนดตัวเลือกสถานะของเดือน (ตรงกับ value ใน config.yml)
-const monthStatusEnum = z.enum(["planting", "harvest", "peak", "pre-order"]).optional();
+const monthStatusEnum = z.enum(["planting", "harvest", "peak", "pre-order"]).nullish();
 // 1. คอลเลกชัน Locations
 const locations = defineCollection({
   // 👇 1. เปลี่ยนจาก .mdoc เป็น .md 
@@ -11,11 +11,12 @@ const locations = defineCollection({
   // 👇 2. เพิ่ม Schema เพื่ออ่านค่า Frontmatter จากไฟล์ .md
   schema: z.object({
     name: z.string(),
+    slug: z.string().nullish(),
     province: z.string().default('chainat'),
     coordinates: z.object({
       lat: z.string().optional(),
       lng: z.string().optional(),
-    }).optional(),
+    }).nullish(),
     supplyChainStage: z.string().optional(),
     // อนุญาตให้ฟิลด์อื่นๆ ผ่านได้ถ้าต้องการเพิ่มเติมภายหลัง
     images: z.array(z.string()).optional(),
@@ -24,7 +25,7 @@ const locations = defineCollection({
       z.object({
         name: z.string(),
         productType: z.string().nullish(),
-        yieldAmount: z.string().optional(),
+        yieldAmount: z.string().nullish(),
         standards: z.array(z.string()).nullish(),
         
         // โครงสร้างปฏิทินที่พร้อมใช้งานวาดกราฟิก
@@ -41,9 +42,9 @@ const locations = defineCollection({
           oct: monthStatusEnum,
           nov: monthStatusEnum,
           dec: monthStatusEnum,
-        }).optional(), // optional แปลว่าผลผลิตตัวไหนไม่มีปฏิทิน ก็จะไม่พัง
+        }).nullish(), 
       })
-    ).optional(),
+    ).nullish(),
 
     // 👇 2. เพิ่มโครงสร้างของ "ช่องทางการสื่อสาร" ตรงนี้ 👇
     contacts: z.array(
@@ -52,7 +53,7 @@ const locations = defineCollection({
         label: z.string().optional(),
         value: z.string(),
       })
-    ).optional(),
+    ).nullish(),
   })
 });
 
