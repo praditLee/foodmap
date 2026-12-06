@@ -84,18 +84,19 @@ productList:
       jan: harvest
       sep: planting
       mar: planting
-  - name: จาวตาลเชื่อม
+  - name: จาวตาล/จาวตาลเชื่อม
     productType: processed_food
     yieldAmount: 900 กก./ปี
     standards:
       - natural
     calendar:
-      jul: planting
-      aug: planting
-      sep: planting
-      oct: planting
-      nov: planting
+      jul: null
+      aug: null
+      sep: null
+      oct: null
+      nov: null
       dec: harvest
+      jan: pre-order
 contacts:
   - type: address
     value: เลขที่ 4 หมู่ 4 ตำบลห้วยกรด อำเภอสรรคบุรี ชัยนาท 17140
