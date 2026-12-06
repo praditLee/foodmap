@@ -234,7 +234,7 @@ useEffect(() => {
       <div className="mb-4 h-20 flex flex-col justify-center">
         
           <div className="animate-in fade-in duration-300">
-            <h1 className="text-xl lg:text-2xl font-bold text-gray-900">แผนที่เครือข่ายอาหารปลอดภัย</h1>
+            <h1 className="text-xl lg:text-2xl font-bold text-gray-900">แผนที่ระบบอาหารเพื่อสุขภาวะตลอดห่วงโซ่</h1>
             {!activeProvinceSlug ? (
               <p className="text-sm lg:text-base text-gray-600">คลิกที่จังหวัดเพื่อดูรายชื่อสถานที่</p>
             ) : (
