@@ -85,7 +85,7 @@ knowledges:
       **เกณฑ์ 5 ด้าน:** สถานที่ปรุงสะอาดสูงจากพื้น 60 ซม., วัตถุดิบปลอดภัย/อุณหภูมิถูกต้อง, แยกเขียงสุก-ดิบ, ผู้ปรุงสวมหมวก/ผ้ากันเปื้อน และจัดการขยะมิดชิด
 
       **เทคนิคล้างผัก:** แช่ด้วยเบกกิ้งโซดา 15 นาที ลดสารพิษตกค้างได้ 90–95%
-    file: https://landactionthai.org/images/foodmapping/SANplus.pdf
+    file: https://landactionthai.org/images/foodmapping/SANPlusStandard.pdf
 researches:
   - title: รายงานการสำรวจสถานการณ์การบริโภคอาหาร ความมั่นคงทางอาหาร
       และความรอบรู้ด้านอาหาร
