@@ -1,4 +1,5 @@
 ---
+slug: mung-pak-organic
 name: วิสาหกิจชุมชนบ้านมุ้งผักและสมุนไพรอินทรีย์
 coordinates:
   lat: "15.0842231037237"
@@ -281,6 +282,186 @@ productList:
   - name: มะเขือดอง
     productType: processed_food
     yieldAmount: 10 กก.
+    calendar:
+      oct: pre-order
+      jul: pre-order
+      dec: pre-order
+      jun: pre-order
+      apr: pre-order
+      feb: pre-order
+      may: pre-order
+      aug: pre-order
+      nov: pre-order
+      jan: pre-order
+      sep: pre-order
+      mar: pre-order
+  - name: "ข้าวเกรียบมะระ "
+    productType: processed_food
+    yieldAmount: พรีออเดอร์  50 ซอง ต่อเดือน
+    standards:
+      - general
+    calendar:
+      oct: pre-order
+      jul: pre-order
+      dec: pre-order
+      jun: pre-order
+      apr: pre-order
+      feb: pre-order
+      may: pre-order
+      aug: pre-order
+      nov: pre-order
+      jan: pre-order
+      sep: pre-order
+      mar: pre-order
+  - name: มะระทอดสมุนไพร
+    productType: processed_food
+    yieldAmount: พรีออเดอร์  50 ซอง ต่อเดือน
+    standards:
+      - general
+    calendar:
+      oct: pre-order
+      jul: pre-order
+      dec: pre-order
+      jun: pre-order
+      apr: pre-order
+      feb: pre-order
+      may: pre-order
+      aug: pre-order
+      nov: pre-order
+      jan: pre-order
+      sep: pre-order
+      mar: pre-order
+  - name: "ชามะระ "
+    productType: processed_food
+    yieldAmount: พรีออเดอร์  50 กระปุก ต่อเดือน
+    standards:
+      - general
+    calendar:
+      oct: pre-order
+      jul: pre-order
+      dec: pre-order
+      jun: pre-order
+      apr: pre-order
+      feb: pre-order
+      may: pre-order
+      aug: pre-order
+      nov: pre-order
+      jan: pre-order
+      sep: pre-order
+      mar: pre-order
+  - name: กิมจิมะระ+ผักกาดขาว
+    productType: processed_food
+    yieldAmount: พรีออเดอร์  50 กระปุก ต่อเดือน
+    standards:
+      - general
+    calendar:
+      oct: pre-order
+      jul: pre-order
+      dec: pre-order
+      jun: pre-order
+      apr: pre-order
+      feb: pre-order
+      may: pre-order
+      aug: pre-order
+      nov: pre-order
+      jan: pre-order
+      sep: pre-order
+      mar: pre-order
+  - name: แจ่วบอง
+    productType: processed_food
+    yieldAmount: พรีออเดอร์  100 กระปุก ต่อเดือน
+    standards:
+      - general
+    calendar:
+      oct: pre-order
+      jul: pre-order
+      dec: pre-order
+      jun: pre-order
+      apr: pre-order
+      feb: pre-order
+      may: pre-order
+      aug: pre-order
+      nov: pre-order
+      jan: pre-order
+      sep: pre-order
+      mar: pre-order
+  - name: ยำมะม่วง
+    yieldAmount: พรีออเดอร์  100 กล่อง ต่อเดือน
+    productType: processed_food
+    standards:
+      - general
+    calendar:
+      oct: pre-order
+      jul: pre-order
+      dec: pre-order
+      jun: pre-order
+      apr: pre-order
+      feb: pre-order
+      may: pre-order
+      aug: pre-order
+      nov: pre-order
+      jan: pre-order
+      sep: pre-order
+      mar: pre-order
+  - name: กล้วยหนึบ
+    productType: processed_food
+    yieldAmount: พรีออเดอร์  50 ห่อต่อเดือน
+    standards:
+      - general
+    calendar:
+      oct: pre-order
+      jul: pre-order
+      dec: pre-order
+      jun: pre-order
+      apr: pre-order
+      feb: pre-order
+      may: pre-order
+      aug: pre-order
+      nov: pre-order
+      jan: pre-order
+      sep: pre-order
+      mar: pre-order
+  - name: กล้วยอบเนย
+    productType: processed_food
+    yieldAmount: พรีออเดอร์  50 ห่อต่อเดือน
+    standards:
+      - general
+    calendar:
+      oct: pre-order
+      jul: pre-order
+      dec: pre-order
+      jun: pre-order
+      apr: pre-order
+      feb: pre-order
+      may: pre-order
+      aug: pre-order
+      nov: pre-order
+      jan: pre-order
+      sep: pre-order
+      mar: pre-order
+  - name: ลูกประคบสมุนไพร
+    productType: processed_food
+    yieldAmount: พรีออเดอร์  50 ชุดต่อเดือน
+    standards:
+      - general
+    calendar:
+      oct: pre-order
+      jul: pre-order
+      dec: pre-order
+      jun: pre-order
+      apr: pre-order
+      feb: pre-order
+      may: pre-order
+      aug: pre-order
+      nov: pre-order
+      jan: pre-order
+      sep: pre-order
+      mar: pre-order
+  - name: ชุดต้มยำ
+    productType: processed_food
+    yieldAmount: พรีออเดอร์  50 ชุดต่อเดือน
+    standards:
+      - general
     calendar:
       oct: pre-order
       jul: pre-order
